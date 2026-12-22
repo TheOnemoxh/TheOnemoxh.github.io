@@ -4,21 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Samuel Molina, portafolio</title>
-  <meta name="claude:search" content="Portafolio personal y hoja de vida visual de un estudiante de Ingeniería de Sistemas. Presenta ocho proyectos de software con su arquitectura, tecnologías, capturas y cifras, un mapa interactivo que une proyectos y tecnologías, y la actividad reciente de sus repositorios. Es una landing page de desarrollador en tonos hielo y tinta con un acento rosa.">
+  <meta name="claude:search" content="Portafolio personal y hoja de vida visual de un estudiante de Ingeniería de Sistemas. Presenta ocho proyectos de software con su arquitectura, tecnologías, capturas y cifras, un mapa animado que une proyectos y tecnologías, y la actividad reciente de sus repositorios. Es una landing page de desarrollador en verde bosque y jade, con animaciones de entrada y transiciones.">
   <meta name="description" content="Ocho proyectos de backend, datos, seguridad e IA de Samuel David Molina Romero, estudiante de Ingeniería de Sistemas en la Universidad de Cartagena.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <meta name="theme-color" content="#052a20">
 </head>
 <body>
-  <a class="visually-hidden" href="#proyectos">Saltar a los proyectos</a>
+  <a class="visually-hidden skip" href="#proyectos">Saltar a los proyectos</a>
+  <div class="progress-bar" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="#top">Samuel Molina</a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">SM</span>Samuel Molina</a>
       <nav class="nav" aria-label="Secciones">
         <a class="nav-main" href="#proyectos">Proyectos</a>
         <a href="#stack">Tecnologías</a>
@@ -31,7 +34,8 @@
 
   <main>
     <section class="band hero" id="top" aria-labelledby="top-title">
-      <div class="wrap">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="wrap hero-layout">
         <div class="hero-text" id="hero-text">
           <h1 id="top-title">Samuel David Molina Romero</h1>
           <p class="lede">Estudiante de Ingeniería de Sistemas, Universidad de Cartagena.</p>
@@ -41,10 +45,12 @@
           <figcaption></figcaption>
         </figure>
       </div>
-      <p class="pending wrap" id="load-error" hidden></p>
+      <p class="load-error wrap" id="load-error" hidden></p>
     </section>
 
-    <section class="band band-alt" id="proyectos" aria-labelledby="proyectos-title">
+    <div class="marquee" id="marquee"></div>
+
+    <section class="band" id="proyectos" aria-labelledby="proyectos-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="proyectos-title">Ocho sistemas, cada uno con un problema real</h2>
@@ -55,7 +61,7 @@
       </div>
     </section>
 
-    <section class="band" id="stack" aria-labelledby="stack-title">
+    <section class="band band-alt" id="stack" aria-labelledby="stack-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="stack-title">Con qué construyo</h2>
@@ -68,7 +74,7 @@
       </div>
     </section>
 
-    <section class="band band-alt" id="actividad" aria-labelledby="actividad-title">
+    <section class="band" id="actividad" aria-labelledby="actividad-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="actividad-title">Actividad reciente</h2>
@@ -78,7 +84,7 @@
       </div>
     </section>
 
-    <section class="band" id="perfil" aria-labelledby="perfil-title">
+    <section class="band band-alt" id="perfil" aria-labelledby="perfil-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="perfil-title">Formación</h2>
@@ -87,10 +93,10 @@
       </div>
     </section>
 
-    <section class="band band-ink contact" id="contacto" aria-labelledby="contacto-title">
+    <section class="band band-dark contact" id="contacto" aria-labelledby="contacto-title">
       <div class="wrap">
         <h2 id="contacto-title">Hablemos</h2>
-        <p class="lede" style="color:#a6c4cf">Estoy buscando trabajo en desarrollo de software. Escríbeme y te cuento más de cualquiera de estos proyectos.</p>
+        <p class="lede">Estoy buscando trabajo en desarrollo de software. Escríbeme y te cuento más de cualquiera de estos proyectos.</p>
         <div id="contact-body"></div>
       </div>
     </section>

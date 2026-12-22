@@ -78,8 +78,14 @@ export function createProjectDialog(dialog, projects) {
   }
 
   function close() {
-    if (dialog.open) dialog.close();
+    if (!dialog.open || dialog.classList.contains("closing")) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { dialog.close(); return; }
+    dialog.classList.add("closing");
+    const done = () => { dialog.classList.remove("closing"); dialog.close(); };
+    dialog.addEventListener("animationend", done, { once: true });
+    setTimeout(() => { if (dialog.classList.contains("closing")) done(); }, 400);
   }
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
 
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog || e.target.closest("[data-close]")) close();

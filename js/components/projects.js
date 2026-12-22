@@ -15,9 +15,13 @@ export function renderProjects(listRoot, filterRoot, { projects, areas }) {
     const btn = e.target.closest("button");
     if (!btn) return;
     const area = btn.dataset.area;
-    $$("button", filterRoot).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    $$(".card", listRoot).forEach((card) => {
-      card.hidden = Boolean(area) && !card.dataset.areas.split(" ").includes(area);
-    });
+    const apply = () => {
+      $$("button", filterRoot).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      $$(".card", listRoot).forEach((card) => {
+        card.hidden = Boolean(area) && !card.dataset.areas.split(" ").includes(area);
+      });
+    };
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !calm) document.startViewTransition(apply); else apply();
   });
 }

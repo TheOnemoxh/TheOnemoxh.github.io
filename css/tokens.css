@@ -1,30 +1,44 @@
-/* Design tokens: colour, type and spacing. Change the look here, not in components. */
+/* Design tokens: colour, type, spacing and motion. Change the look here, not in components. */
 :root {
   color-scheme: light dark;
-  --ice: #dff1f7;
-  --ice-deep: #c3e3ee;
-  --ink: #06222e;
-  --ink-soft: #2f4f5c;
-  --pink: #ff2e7e;
-  --pink-ink: #c8125a;
+
+  /* Greens */
+  --forest: #052a20;      /* deep bands: hero and contact */
+  --forest-2: #0a3a2c;
+  --emerald: #0b6e4f;     /* brand */
+  --jade: #19b07f;        /* interactive accent */
+  --mint: #b9f0d6;        /* light accent on dark */
+  --paper: #f2f8f5;       /* light ground */
   --white: #ffffff;
+  --ink: #0b1f19;
 
-  --bg: light-dark(var(--ice), var(--ink));
-  --fg: light-dark(var(--ink), var(--ice));
-  --muted: light-dark(#3c5866, #a6c4cf);
-  --panel: light-dark(var(--white), #0c3242);
-  --band: light-dark(var(--ice-deep), #0a2c3a);
-  --line: light-dark(#9cc5d3, #2a5466);
-  --accent: light-dark(var(--pink-ink), var(--pink));
+  --bg: light-dark(var(--paper), #06150f);
+  --fg: light-dark(var(--ink), #e3f4ec);
+  --muted: light-dark(#4a6259, #9dbcae);
+  --panel: light-dark(var(--white), #0c241b);
+  --band: light-dark(#e3f1ea, #0a1e17);
+  --line: light-dark(#cfe3d9, #1d3d31);
+  --accent: light-dark(var(--emerald), var(--jade));
   --on-accent: #ffffff;
+  --shadow-soft: light-dark(rgb(5 42 32 / 0.07), rgb(0 0 0 / 0.4));
+  --shadow-deep: light-dark(rgb(5 42 32 / 0.38), rgb(0 0 0 / 0.75));
+  --shadow: 0 1px 2px var(--shadow-soft);
+  --shadow-lift: 0 22px 44px -20px var(--shadow-deep);
 
-  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  /* On the deep green bands, whatever the theme */
+  --on-dark: #eafaf2;
+  --on-dark-muted: #a9cfbf;
+
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
 
   --gutter: max(5vw, 16px);
   --max: 1240px;
-  --radius-lg: 18px;
-  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --radius-sm: 10px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }

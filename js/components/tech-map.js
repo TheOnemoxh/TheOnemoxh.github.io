@@ -16,6 +16,7 @@ export function renderTechMap(figure, projects, onOpen) {
     : "Cada línea une un proyecto con una tecnología que usa.";
 
   let active = null;
+  let drawn = false;
 
   function draw() {
     const W = svg.clientWidth || 600;
@@ -54,6 +55,16 @@ export function renderTechMap(figure, projects, onOpen) {
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("height", H);
     svg.innerHTML = `<g>${edges}</g>${pNodes}${tNodes}`;
+    if (!drawn) {
+      drawn = true;
+      svg.querySelectorAll(".edge").forEach((e, i) => {
+        e.style.setProperty("--len", String(Math.ceil(e.getTotalLength())));
+        e.style.setProperty("--d", String(i * 18));
+      });
+      svg.querySelectorAll(".node").forEach((n, i) => n.style.setProperty("--d", String(i * 40)));
+      figure.classList.add("drawing");
+      setTimeout(() => figure.classList.remove("drawing"), 3200);
+    }
     if (active) light(active);
   }
 

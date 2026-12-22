@@ -6,7 +6,7 @@ export function projectCard(project, areaLabel) {
     ? html`<img src="${project.media.cover}" alt="${project.media.coverAlt}" loading="lazy" width="1200" height="675">`
     : flow(project, { compact: true });
   return html`
-    <li class="card" id="card-${project.slug}" data-areas="${project.areas.join(" ")}">
+    <li class="card" id="card-${project.slug}" data-areas="${project.areas.join(" ")}" style="view-transition-name: card-${project.slug}">
       <div class="card-media">${media}</div>
       <div class="card-body">
         <h3>${project.name}</h3>
