@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2026-12-22T09:57:18+00:00",
+  "totals": {
+    "projects": 8,
+    "lines": 59905,
+    "tests": 787
+  },
+  "repos": {
+    "secop-pipeline": {
+      "repo": "TheOnemoxh/secop-pipeline",
+      "branch": "main",
+      "private": true,
+      "pushedAt": "2026-12-21T19:58:28Z",
+      "createdAt": "2026-12-17T23:30:38Z",
+      "commits": 28,
+      "head": "45e46bb",
+      "recent": [
+        {
+          "message": "README: evaluation table from the national nightly run",
+          "date": "2026-12-18T16:00:02Z"
+        },
+        {
+          "message": "Dashboard formats numbers and dates in the chosen language; dbt summary covers every step; dashboard GIF; drop the temporary nightly push tr",
+          "date": "2026-12-18T15:25:42Z"
+        },
+        {
+          "message": "Evaluation creates its output folder; nightly fails if it fails",
+          "date": "2026-12-18T15:22:24Z"
+        }
+      ],
+      "ci": {
+        "conclusion": "success",
+        "date": "2026-12-18T18:26:00Z"
+      },
+      "lines": 5433,
+      "tests": 48
+    },
+    "orders-platform": {
+      "repo": "TheOnemoxh/orders-platform",
+      "branch": "claude/project-thread-dt4bh9",
+      "private": true,
+      "pushedAt": "2026-12-17T23:36:06Z",
+      "createdAt": "2026-12-17T05:05:53Z",
+      "commits": 11,
+      "head": "33b7398",
+      "recent": [
+        {
+          "message": "Point the demo deploy at the Oracle VM and route Log Sentinel through Caddy",
+          "date": "2026-12-17T23:36:04Z"
+        },
+        {
+          "message": "Add Oracle Cloud demo deployment: Caddy with HTTPS, cloud-init, deploy workflow",
+          "date": "2026-12-17T08:59:09Z"
+        },
+        {
+          "message": "Label service Deployments so overlay patches apply",
+          "date": "2026-12-17T08:57:49Z"
+        }
+      ],
+      "ci": {
+        "conclusion": "success",
+        "date": "2026-12-17T23:39:45Z"
+      },
+      "lines": 5784,
+      "tests": 79
+    },
+    "log-sentinel": {
+      "repo": "TheOnemoxh/log-sentinel",
+      "branch": "main",
+      "private": true,
+      "pushedAt": "2026-12-18T18:18:19Z",
+      "createdAt": "2026-12-17T06:08:07Z",
+      "commits": 9,
+      "head": "6cf9e5d",
+      "recent": [
+        {
+          "message": "Point the demo deployment at the shared VM",
+          "date": "2026-12-17T23:36:17Z"
+        },
+        {
+          "message": "Read-only viewer role and demo deployment",
+          "date": "2026-12-17T21:02:02Z"
+        }
+      ],
+      "ci": {
+        "conclusion": "success",
+        "date": "2026-12-18T18:23:19Z"
+      },
+      "lines": 8484,
+      "tests": 84
+    },
+    "rag-agent": {
+      "repo": "TheOnemoxh/rag-agent",
+      "branch": "claude/project-thread-czqfzv",
+      "private": true,
+      "pushedAt": "2026-12-18T19:26:27Z",
+      "createdAt": "2026-12-17T23:30:23Z",
+      "commits": 8,
+      "head": "ac0d8c2",
+      "recent": [
+        {
+          "message": "Refresh corpus snapshot (2026-12-18)",
+          "date": "2026-12-18T19:26:26Z"
+        },
+        {
+          "message": "Corpus: follow every continuation page, sentence-case headings, keep note-only articles",
+          "date": "2026-12-18T19:25:51Z"
+        },
+        {
+          "message": "Refresh corpus snapshot (2026-12-18)",
+          "date": "2026-12-18T18:30:22Z"
+        }
+      ],
+      "ci": null,
+      "lines": 6432,
+      "tests": 119
+    },
+    "helpdeck": {
+      "repo": "TheOnemoxh/helpdeck",
+      "branch": "main",
+      "private": true,
+      "pushedAt": "2026-12-17T06:19:31Z",
+      "createdAt": "2026-12-15T04:34:39Z",
+      "commits": 24,
+      "head": "101f562",
+      "recent": [
+        {
+          "message": "feat: demo-account helper on sign-in; GitHub login only when enabled; live demo link",
+          "date": "2026-12-17T06:19:29Z"
+        },
+        {
+          "message": "feat: log unexpected errors with context and answer with a generic JSON 500",
+          "date": "2026-12-17T06:08:22Z"
+        },
+        {
+          "message": "security: strict Content-Security-Policy and security headers for the web app",
+          "date": "2026-12-17T06:01:04Z"
+        }
+      ],
+      "ci": {
+        "conclusion": "success",
+        "date": "2026-12-17T06:23:51Z"
+      },
+      "lines": 8841,
+      "tests": 107
+    },
+    "zk-vault": {
+      "repo": "TheOnemoxh/zk-vault",
+      "branch": "main",
+      "private": true,
+      "pushedAt": "2026-12-18T18:21:26Z",
+      "createdAt": "2026-12-17T23:30:06Z",
+      "commits": 8,
+      "head": "27dc6f3",
+      "recent": [
+        {
+          "message": "build: Docker Compose stack, CI, Vercel config and docs",
+          "date": "2026-12-18T09:41:22Z"
+        },
+        {
+          "message": "feat(web): master password strength on sign-up",
+          "date": "2026-12-18T09:41:22Z"
+        },
+        {
+          "message": "feat(cli): zkv terminal client",
+          "date": "2026-12-18T09:33:35Z"
+        }
+      ],
+      "ci": {
+        "conclusion": "success",
+        "date": "2026-12-18T18:24:00Z"
+      },
+      "lines": 10195,
+      "tests": 148
+    },
+    "vuln-scanner": {
+      "repo": "TheOnemoxh/vuln-scanner",
+      "branch": "main",
+      "private": true,
+      "pushedAt": "2026-12-18T18:29:56Z",
+      "createdAt": "2026-12-17T23:29:36Z",
+      "commits": 13,
+      "head": "8ae2bd5",
+      "recent": [
+        {
+          "message": "README: link the live sample report",
+          "date": "2026-12-18T18:25:39Z"
+        },
+        {
+          "message": "Webprobe: web vulnerability scanner with benchmark, reports and CI (#1)",
+          "date": "2026-12-18T18:24:09Z"
+        },
+        {
+          "message": "Initial commit",
+          "date": "2026-12-18T18:17:45Z"
+        }
+      ],
+      "ci": {
+        "conclusion": "success",
+        "date": "2026-12-18T18:33:38Z"
+      },
+      "lines": 7173,
+      "tests": 104
+    },
+    "go-api-gateway": {
+      "repo": "TheOnemoxh/go-api-gateway",
+      "branch": "claude/project-thread-ff9yjh",
+      "private": true,
+      "pushedAt": "2026-12-18T19:23:13Z",
+      "createdAt": "2026-12-17T23:31:02Z",
+      "commits": 16,
+      "head": "3f05bd8",
+      "recent": [
+        {
+          "message": "fix(deps): golang.org/x/net v0.64.0 for GO-2026-7051 (IDNA CPU exhaustion)",
+          "date": "2026-12-18T19:23:11Z"
+        },
+        {
+          "message": "test(config): cover tracing validation",
+          "date": "2026-12-18T18:19:04Z"
+        },
+        {
+          "message": "feat(observability): Prometheus metrics, OpenTelemetry traces, admin API and hot reload",
+          "date": "2026-12-18T18:19:04Z"
+        }
+      ],
+      "ci": {
+        "conclusion": "success",
+        "date": "2026-12-18T19:29:01Z"
+      },
+      "lines": 7563,
+      "tests": 98
+    }
+  }
+}

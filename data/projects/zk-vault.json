@@ -1,0 +1,39 @@
+{
+  "slug": "zk-vault",
+  "name": "ZK Vault",
+  "repo": "TheOnemoxh/zk-vault",
+  "public": false,
+  "areas": ["seguridad", "saas"],
+  "tagline": "Un gestor de contraseñas de conocimiento cero: el servidor guarda datos que no puede leer.",
+  "problem": "Si un servidor de contraseñas es robado, sus usuarios no deberían perder nada. Aquí la contraseña maestra nunca sale del navegador y una copia completa de la base de datos no revela nombres, URLs ni contraseñas.",
+  "summary": "Las claves se derivan con Argon2id en el dispositivo, cada elemento se cifra con AES-256-GCM antes de subirse y el servidor solo guarda texto cifrado y un verificador irreversible. Incluye compartir cifrado, verificación en dos pasos, auditoría encadenada y un cliente de línea de comandos independiente.",
+  "stack": ["TypeScript", "React", "Python", "FastAPI", "PostgreSQL", "WebCrypto", "Playwright", "Docker", "GitHub Actions", "Vercel"],
+  "flow": [
+    {"label": "Contraseña maestra", "detail": "Argon2id de 64 MiB en un Web Worker"},
+    {"label": "HKDF", "detail": "Una clave para iniciar sesión y otra que nunca sale del navegador"},
+    {"label": "Clave de bóveda", "detail": "Envuelve una clave aleatoria por cada elemento"},
+    {"label": "AES-256-GCM", "detail": "Cada blob atado a su usuario, elemento y revisión"},
+    {"label": "Servidor", "detail": "Solo texto cifrado, verificadores y auditoría"}
+  ],
+  "figures": [
+    {"value": "2", "label": "implementaciones del protocolo, TypeScript y Python, iguales byte a byte"},
+    {"value": "160+", "label": "pruebas entre criptografía, API, CLI y web"},
+    {"value": "64 MiB", "label": "de memoria por intento de adivinar con Argon2id"}
+  ],
+  "highlights": [
+    {"title": "Compartir sin confiar en el servidor", "text": "Sobres sellados X25519 por destinatario, huella de clave para comparar por otro canal y rotación de claves al revocar, para que quien sale no lea cambios posteriores."},
+    {"title": "Auditoría a prueba de manipulación", "text": "Cada evento se encadena con HMAC al anterior, un trigger hace la tabla de solo inserción y un botón verifica toda la cadena."},
+    {"title": "Salud de contraseñas privada", "text": "Fuerza con zxcvbn, detección de reuso y consulta de filtraciones a Have I Been Pwned enviando solo 5 caracteres de un hash SHA-1."},
+    {"title": "Lo que ve el servidor", "text": "Cada elemento tiene una pestaña que muestra la fila exacta de la base de datos: solo texto cifrado, sin nombre, URL ni tipo."}
+  ],
+  "quality": ["Especificación del protocolo con vectores de prueba", "Modelo de amenazas documentado", "Prueba de que la base nunca guarda texto plano", "Sesiones endurecidas y CSP estricta"],
+  "media": {
+    "cover": "assets/projects/zk-vault/cover.webp",
+    "coverAlt": "Vista de lo que guarda el servidor: solo texto cifrado",
+    "demo": "assets/projects/zk-vault/demo.gif",
+    "demoAlt": "Inicio de sesión en la bóveda de demostración y cambio a la vista del servidor",
+    "gallery": [{"src": "assets/projects/zk-vault/health.webp", "alt": "Panel de salud de contraseñas"}]
+  },
+  "links": [],
+  "note": "Proyecto de portafolio, no un producto auditado. Sus límites están explicados en el modelo de amenazas."
+}

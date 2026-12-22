@@ -1,0 +1,42 @@
+{
+  "slug": "log-sentinel",
+  "name": "Log Sentinel",
+  "repo": "TheOnemoxh/log-sentinel",
+  "public": false,
+  "areas": ["seguridad", "ia", "distribuidos"],
+  "tagline": "Un SIEM liviano que detecta ataques en logs de Linux y nginx mientras llegan.",
+  "problem": "Un servidor pequeño también recibe fuerza bruta, escaneos y persistencia, pero un SIEM comercial es demasiado para él. Log Sentinel cabe en una VM gratuita y está construido como un pipeline de detección real.",
+  "summary": "Recoge logs de autenticación de Linux y de acceso de nginx, los normaliza en un solo esquema, corre reglas estilo Sigma y un modelo de anomalías sobre cada evento y ofrece una consola para clasificar las alertas, en vivo por WebSocket.",
+  "stack": ["Python", "FastAPI", "PostgreSQL", "Redis", "scikit-learn", "React", "TypeScript", "Docker", "GitHub Actions"],
+  "flow": [
+    {"label": "Agente y syslog", "detail": "HTTPS con API key o syslog UDP/TCP"},
+    {"label": "Redis Streams", "detail": "Cola durable con grupos de consumidores"},
+    {"label": "Normalización", "detail": "sshd, sudo, cron, cuentas y nginx en un esquema"},
+    {"label": "Reglas y modelo", "detail": "Agregaciones, correlaciones e Isolation Forest"},
+    {"label": "Consola", "detail": "Alertas con MITRE ATT&CK, en vivo por WebSocket"}
+  ],
+  "figures": [
+    {"value": "6.600", "label": "líneas por segundo en el pipeline completo con un worker"},
+    {"value": "15", "label": "detecciones mapeadas a MITRE ATT&CK"},
+    {"value": "164", "label": "pruebas con 92 % de cobertura"}
+  ],
+  "highlights": [
+    {"title": "Reglas que se prueban solas", "text": "Cada regla YAML trae casos positivos y negativos con líneas de log reales; sentinel test-rules corre los 37 casos en CI."},
+    {"title": "Correlaciones ordenadas", "text": "Detecta secuencias como cinco fallos seguidos de un acceso exitoso desde la misma IP en diez minutos, con ventanas en Redis compartidas entre workers."},
+    {"title": "Un modelo que explica", "text": "Isolation Forest sobre ventanas de 5 minutos por IP, más una envolvente estadística para los ataques más ruidosos. Cada alerta dice qué variable fue inusual y cuánto."},
+    {"title": "Trata cada log como hostil", "text": "El contenido se muestra solo como texto, el lenguaje de búsqueda compila a SQL parametrizado y las claves de agente se guardan con Argon2."}
+  ],
+  "quality": ["Pruebas de extremo a extremo de cinco ataques", "Particiones diarias con retención", "mypy estricto, pip-audit y Trivy", "Despliegue automático tras CI"],
+  "media": {
+    "cover": "assets/projects/log-sentinel/cover.webp",
+    "coverAlt": "Panel general de Log Sentinel con alertas por severidad y eventos",
+    "demo": "assets/projects/log-sentinel/demo.gif",
+    "demoAlt": "Inicio de sesión, apertura de una alerta crítica y búsqueda de accesos SSH fallidos",
+    "gallery": [
+      {"src": "assets/projects/log-sentinel/alert.webp", "alt": "Detalle de una alerta con su evidencia"},
+      {"src": "assets/projects/log-sentinel/rules.webp", "alt": "Listado de reglas de detección"}
+    ]
+  },
+  "links": [{"label": "Abrir la demo en vivo", "url": "https://sentinel.157-137-213-33.sslip.io"}],
+  "note": "El F1 de 0,99 del modelo se midió con tráfico simulado: muestra que el pipeline funciona, no su desempeño en una red real."
+}

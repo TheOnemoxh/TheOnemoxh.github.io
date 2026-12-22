@@ -1,0 +1,27 @@
+{
+  "name": "Samuel David Molina Romero",
+  "shortName": "Samuel Molina",
+  "role": "Estudiante de Ingeniería de Sistemas",
+  "education": [
+    {
+      "degree": "Ingeniería de Sistemas",
+      "school": "Universidad de Cartagena, Facultad de Ingeniería",
+      "place": "Cartagena de Indias, Colombia",
+      "period": null
+    }
+  ],
+  "intro": "Diseño y construyo sistemas de backend, datos, seguridad e IA, con pruebas automáticas, integración continua y despliegue. Estos ocho proyectos muestran cómo trabajo: cada uno resuelve un problema real, mide sus resultados y documenta sus decisiones.",
+  "github": "https://github.com/TheOnemoxh",
+  "githubUser": "TheOnemoxh",
+  "pending": {
+    "photo": "Foto profesional",
+    "email": "Correo de contacto",
+    "linkedin": "Perfil de LinkedIn",
+    "phone": "Teléfono (opcional)",
+    "cv": "Hoja de vida en PDF (formato Harvard)",
+    "experience": "Experiencia laboral o prácticas",
+    "period": "Semestre actual o fecha de grado",
+    "languages": "Idiomas y nivel"
+  },
+  "experience": []
+}

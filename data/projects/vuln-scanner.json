@@ -1,0 +1,39 @@
+{
+  "slug": "vuln-scanner",
+  "name": "Webprobe",
+  "repo": "TheOnemoxh/vuln-scanner",
+  "public": false,
+  "areas": ["seguridad"],
+  "tagline": "Un escáner de vulnerabilidades web que confirma sus hallazgos y se mide contra un objetivo conocido.",
+  "problem": "Los escáneres suelen llenar el reporte de falsos positivos o no ver las aplicaciones de una sola página. Webprobe confirma cada XSS en un navegador real y prueba su precisión en CI en cada cambio.",
+  "summary": "Rastrea un sitio, incluidas aplicaciones de una sola página con Chromium sin interfaz, prueba cada parámetro contra XSS, inyección SQL y redirecciones abiertas, revisa cabeceras, cookies, CORS y archivos expuestos, consulta dependencias en OSV y genera reportes HTML, Markdown, JSON y SARIF.",
+  "stack": ["Python", "Playwright", "FastAPI", "Docker", "GitHub Actions", "Vercel"],
+  "flow": [
+    {"label": "Guardia de alcance", "detail": "Revisa cada petición antes de enviarla, incluso del navegador"},
+    {"label": "Rastreo", "detail": "HTML y Playwright: rutas, formularios y peticiones XHR"},
+    {"label": "Detectores", "detail": "Plugins pasivos, activos, de navegador y de dependencias"},
+    {"label": "Línea base", "detail": "Deduplica, compara y aplica excepciones con vencimiento"},
+    {"label": "Reportes", "detail": "HTML, Markdown, JSON y SARIF para GitHub"}
+  ],
+  "figures": [
+    {"value": "100 %", "label": "de recall y 0 falsos positivos en sus dos objetivos de prueba"},
+    {"value": "32", "label": "reglas mapeadas a CWE y OWASP Top 10"},
+    {"value": "179", "label": "pruebas con 95 % de cobertura"}
+  ],
+  "highlights": [
+    {"title": "Medido, no prometido", "text": "Trae su propio laboratorio vulnerable con una ruta corregida por cada falla. CI escanea el laboratorio en cada push y falla si se escapa un hallazgo o aparece un solo falso positivo; cada semana hace lo mismo contra OWASP Juice Shop."},
+    {"title": "XSS confirmado en navegador", "text": "Usa cargas según el contexto y confirma la ejecución en Chromium: el alert con un marcador aleatorio debe dispararse de verdad."},
+    {"title": "Hecho para CI", "text": "Una línea base convierte todos los hallazgos en hallazgos nuevos, --fail-on falla el build y el SARIF va directo a GitHub code scanning. Incluye su propia GitHub Action."},
+    {"title": "Difícil de usar mal", "text": "Sin archivo de alcance solo habla con localhost y redes privadas. Cualquier otro host exige estar en la lista y confirmar el permiso; las cargas solo detectan, nunca borran ni extraen datos."}
+  ],
+  "quality": ["mypy estricto y Ruff", "Benchmark semanal contra Juice Shop", "Detectores como plugins con entry points", "Reporte HTML autocontenido con CSP estricta"],
+  "media": {
+    "cover": "assets/projects/vuln-scanner/cover.webp",
+    "coverAlt": "Resumen del reporte HTML de Webprobe con hallazgos por severidad",
+    "demo": "assets/projects/vuln-scanner/demo.gif",
+    "demoAlt": "Escaneo del laboratorio vulnerable y apertura del reporte HTML",
+    "gallery": [{"src": "assets/projects/vuln-scanner/finding.webp", "alt": "Detalle de un XSS reflejado confirmado en Chromium"}]
+  },
+  "links": [{"label": "Ver un reporte de ejemplo", "url": "https://webprobe-report.vercel.app"}],
+  "note": "Solo para sistemas propios o con permiso escrito de prueba."
+}

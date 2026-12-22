@@ -1,0 +1,30 @@
+/* Design tokens: colour, type and spacing. Change the look here, not in components. */
+:root {
+  color-scheme: light dark;
+  --ice: #dff1f7;
+  --ice-deep: #c3e3ee;
+  --ink: #06222e;
+  --ink-soft: #2f4f5c;
+  --pink: #ff2e7e;
+  --pink-ink: #c8125a;
+  --white: #ffffff;
+
+  --bg: light-dark(var(--ice), var(--ink));
+  --fg: light-dark(var(--ink), var(--ice));
+  --muted: light-dark(#3c5866, #a6c4cf);
+  --panel: light-dark(var(--white), #0c3242);
+  --band: light-dark(var(--ice-deep), #0a2c3a);
+  --line: light-dark(#9cc5d3, #2a5466);
+  --accent: light-dark(var(--pink-ink), var(--pink));
+  --on-accent: #ffffff;
+
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  --gutter: max(5vw, 16px);
+  --max: 1240px;
+  --radius-lg: 18px;
+  --radius-sm: 8px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

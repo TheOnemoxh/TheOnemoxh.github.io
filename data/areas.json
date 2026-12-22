@@ -1,0 +1,7 @@
+[
+  {"id": "datos", "label": "Ingeniería de datos"},
+  {"id": "ia", "label": "IA y machine learning"},
+  {"id": "seguridad", "label": "Seguridad"},
+  {"id": "distribuidos", "label": "Sistemas distribuidos"},
+  {"id": "saas", "label": "Producto SaaS"}
+]

@@ -1,0 +1,33 @@
+{
+  "slug": "go-api-gateway",
+  "name": "Go API Gateway",
+  "repo": "TheOnemoxh/go-api-gateway",
+  "public": false,
+  "areas": ["distribuidos", "seguridad"],
+  "tagline": "Un API gateway escrito desde cero en Go, con rate limiting distribuido y tolerancia a fallos.",
+  "problem": "Varios servicios HTTP necesitan lo mismo en la entrada: enrutar, balancear, autenticar, limitar y resistir fallos. El proyecto construye esas piezas a mano para entender cómo funcionan de verdad.",
+  "summary": "Un gateway que se ubica delante de varios servicios y les da enrutamiento, balanceo de carga, health checks, autenticación JWT y API keys, rate limiting en Redis, circuit breaker, reintentos y observabilidad, con recarga de configuración en caliente.",
+  "stack": ["Go", "Redis", "Prometheus", "OpenTelemetry", "Docker", "GitHub Actions"],
+  "flow": [
+    {"label": "Petición", "detail": "IP real solo desde proxies de confianza"},
+    {"label": "Router", "detail": "Host, prefijo de ruta y método; gana el prefijo más largo"},
+    {"label": "Auth y rate limit", "detail": "JWT con JWKS o API key, y GCRA atómico en Redis"},
+    {"label": "Breaker y reintentos", "detail": "Ventana deslizante y presupuesto de reintentos"},
+    {"label": "Balanceo y proxy", "detail": "Round robin ponderado suave o menos conexiones"}
+  ],
+  "figures": [
+    {"value": "4", "label": "decisiones de arquitectura documentadas como ADR"},
+    {"value": "98", "label": "funciones de prueba, fuzzing y benchmarks"},
+    {"value": "4 de 5", "label": "hitos del roadmap completos"}
+  ],
+  "highlights": [
+    {"title": "Rate limiting compartido", "text": "El algoritmo GCRA corre en un solo script Lua atómico en Redis, compartido por todas las instancias. Si Redis cae, cada política decide: límite local, dejar pasar o bloquear."},
+    {"title": "Resiliencia sin multiplicar carga", "text": "Circuit breaker por upstream y reintentos de peticiones idempotentes en otro destino, con backoff exponencial, jitter y un presupuesto que impide que los reintentos tumben el servicio."},
+    {"title": "Autenticación cuidadosa", "text": "Verifica JWT contra un JWKS con rotación de claves y fija el algoritmo para evitar ataques de confusión. Las API keys se guardan solo como SHA-256 y se comparan en tiempo constante."},
+    {"title": "Operable en producción", "text": "Métricas de Prometheus con cardinalidad acotada, trazas OpenTelemetry por intento, API de administración y recarga sin perder peticiones."}
+  ],
+  "quality": ["Detector de carreras y fuzzing", "golangci-lint v2 y govulncheck", "Imagen distroless multiarquitectura sin root", "Upstream simulado con inyección de fallos"],
+  "media": {"cover": null, "coverAlt": null, "demo": null, "gallery": []},
+  "links": [],
+  "status": "En desarrollo: falta el hito 5 (demo con Grafana, k6 y pruebas de extremo a extremo)."
+}

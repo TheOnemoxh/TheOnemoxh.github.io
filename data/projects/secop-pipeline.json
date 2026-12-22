@@ -1,0 +1,39 @@
+{
+  "slug": "secop-pipeline",
+  "name": "SECOP Risk Monitor",
+  "repo": "TheOnemoxh/secop-pipeline",
+  "public": false,
+  "areas": ["datos", "ia"],
+  "tagline": "Indicadores de riesgo sobre la contratación pública de Colombia, recalculados cada noche.",
+  "problem": "SECOP II publica cerca de un millón de contratos al año, pero nadie puede revisarlos uno por uno. El proyecto convierte esos registros abiertos en señales que un auditor sabría leer, sin acusar a nadie.",
+  "summary": "Un pipeline de datos que extrae tres conjuntos abiertos de datos.gov.co, los modela con dbt en PostgreSQL, aplica nueve banderas rojas en SQL y un Isolation Forest, y publica un dashboard estático bilingüe que se refresca cada noche.",
+  "stack": ["Python", "PostgreSQL", "dbt", "Airflow", "scikit-learn", "React", "TypeScript", "Docker", "GitHub Actions", "Vercel"],
+  "flow": [
+    {"label": "datos.gov.co", "detail": "Contratos, procesos y sanciones por la API SODA"},
+    {"label": "Landing en Parquet", "detail": "Carga incremental e idempotente con paginación por llave"},
+    {"label": "dbt en PostgreSQL", "detail": "Staging, limpieza y 9 banderas rojas"},
+    {"label": "Isolation Forest", "detail": "Puntaje de anomalía con explicación por variable"},
+    {"label": "Dashboard estático", "detail": "JSON y Parquet servidos desde Vercel"}
+  ],
+  "figures": [
+    {"value": "2,93 M", "label": "contratos en la primera carga nacional, en 26 minutos"},
+    {"value": "9", "label": "banderas rojas en SQL, cada una con su prueba unitaria"},
+    {"value": "45 min", "label": "dura la corrida nocturna completa en GitHub Actions"}
+  ],
+  "highlights": [
+    {"title": "Puntaje híbrido explicable", "text": "El riesgo combina reglas verificables con el modelo. El modelo por sí solo nunca puede marcar un contrato como de alto riesgo: siempre debe haber una regla que una persona pueda revisar."},
+    {"title": "Evaluación sin etiquetas", "text": "Como no existe una lista oficial de contratos irregulares, la evaluación siembra copias alteradas de contratos reales y mide dónde quedan en el ranking."},
+    {"title": "Hallazgos en los datos reales", "text": "Descubrió que el registro de sanciones no cruza con los contratos por código de proveedor y lo resolvió buscando el contrato sancionado. También aparta registros imposibles, como un contrato de más de 1.000 billones de pesos."},
+    {"title": "Privacidad por diseño", "text": "Nunca exporta el nombre de una persona natural, enmascara documentos y una prueba falla si algún número de documento aparece en los archivos publicados."}
+  ],
+  "quality": ["Orquestación con Airflow 3 y Cosmos", "dbt con 106 nodos de prueba", "mypy estricto, SQLFluff y ESLint", "pip-audit, npm audit y Trivy", "Refresco nocturno sin servidores"],
+  "media": {
+    "cover": "assets/projects/secop-pipeline/cover.webp",
+    "coverAlt": "Panel general del monitor de riesgo con contratos, valor firmado y distribución del puntaje",
+    "demo": "assets/projects/secop-pipeline/demo.gif",
+    "demoAlt": "Recorrido por el dashboard: panorama, contratos de riesgo y detalle de un contrato",
+    "gallery": [{"src": "assets/projects/secop-pipeline/airflow.webp", "alt": "Grafo de tareas del DAG diario en Airflow"}]
+  },
+  "links": [{"label": "Ver el dashboard en vivo", "url": "https://secop-riesgo.vercel.app"}],
+  "note": "Los indicadores de riesgo no son acusaciones: señalan contratos inusuales que vale la pena revisar."
+}

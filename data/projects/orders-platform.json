@@ -1,0 +1,41 @@
+{
+  "slug": "orders-platform",
+  "name": "Orders Platform",
+  "repo": "TheOnemoxh/orders-platform",
+  "public": false,
+  "areas": ["distribuidos"],
+  "tagline": "Cinco microservicios que procesan pedidos con una saga y deshacen el trabajo cuando algo falla.",
+  "problem": "Cuando un pedido pasa por inventario, pago y envío, un fallo a mitad de camino puede dejar dinero cobrado o stock bloqueado. La plataforma garantiza que eso no pase, ni siquiera si se apaga un servicio a la fuerza.",
+  "summary": "Un backend orientado a eventos donde un orquestador coordina inventario, pagos, envíos y notificaciones por RabbitMQ. Si un paso falla, la saga compensa: reembolsa la tarjeta y libera el stock, sin perder ni duplicar mensajes.",
+  "stack": ["Python", "PostgreSQL", "RabbitMQ", "OpenTelemetry", "Prometheus", "Kubernetes", "React", "TypeScript", "Docker", "GitHub Actions"],
+  "flow": [
+    {"label": "POST /orders", "detail": "Con Idempotency-Key, seguro ante reintentos"},
+    {"label": "Outbox", "detail": "Pedido, saga y mensaje en una sola transacción"},
+    {"label": "RabbitMQ", "detail": "Comandos y eventos, reintentos y cola de mensajes muertos"},
+    {"label": "Saga", "detail": "Inventario, pago y envío, con compensaciones"},
+    {"label": "Trazas", "detail": "Un pedido seguido por los cinco servicios en Jaeger"}
+  ],
+  "figures": [
+    {"value": "39", "label": "pedidos por segundo con 3 réplicas y cero errores"},
+    {"value": "94 %", "label": "de cobertura, con mínimo de 90 % exigido en CI"},
+    {"value": "5", "label": "pruebas de caos que matan contenedores a mitad de la saga"}
+  ],
+  "highlights": [
+    {"title": "Exactamente una vez, en efecto", "text": "Outbox transaccional con FOR UPDATE SKIP LOCKED para publicar, e inbox en la misma transacción para que un mensaje duplicado no cobre dos veces."},
+    {"title": "La saga es una función pura", "text": "El orquestador es una función de estado y respuesta a siguiente estado, comandos y eventos, sin entrada ni salida, así que cada camino se prueba en milisegundos."},
+    {"title": "Sin sobreventa", "text": "Bloqueo optimista y una restricción CHECK hacen que la base de datos misma rechace vender de más: 20 compradores compiten por 3 GPUs en una prueba."},
+    {"title": "Listo para Kubernetes", "text": "Manifiestos con Kustomize, probes, autoescalado, PodDisruptionBudget y NetworkPolicies; CI los despliega en un clúster kind y empuja un pedido."}
+  ],
+  "quality": ["Testcontainers con Postgres y RabbitMQ reales", "Prueba de carga con Locust", "Grafana y Jaeger provisionados", "Decisiones de diseño documentadas"],
+  "media": {
+    "cover": "assets/projects/orders-platform/cover.webp",
+    "coverAlt": "Pedido cancelado porque no hay transportadora: la saga reembolsa y libera stock",
+    "demo": "assets/projects/orders-platform/demo.gif",
+    "demoAlt": "Un pedido normal y otro que no se puede enviar, con su compensación",
+    "gallery": [
+      {"src": "assets/projects/orders-platform/jaeger.webp", "alt": "Un pedido trazado por los cinco servicios en Jaeger"},
+      {"src": "assets/projects/orders-platform/grafana.webp", "alt": "Dashboard de Grafana durante una prueba de carga con fallos inyectados"}
+    ]
+  },
+  "links": []
+}

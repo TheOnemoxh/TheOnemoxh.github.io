@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samuel Molina, portafolio</title>
+  <meta name="claude:search" content="Portafolio personal y hoja de vida visual de un estudiante de Ingeniería de Sistemas. Presenta ocho proyectos de software con su arquitectura, tecnologías, capturas y cifras, un mapa interactivo que une proyectos y tecnologías, y la actividad reciente de sus repositorios. Es una landing page de desarrollador en tonos hielo y tinta con un acento rosa.">
+  <meta name="description" content="Ocho proyectos de backend, datos, seguridad e IA de Samuel David Molina Romero, estudiante de Ingeniería de Sistemas en la Universidad de Cartagena.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="visually-hidden" href="#proyectos">Saltar a los proyectos</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top">Samuel Molina</a>
+      <nav class="nav" aria-label="Secciones">
+        <a class="nav-main" href="#proyectos">Proyectos</a>
+        <a href="#stack">Tecnologías</a>
+        <a href="#actividad">Actividad</a>
+        <a href="#perfil">Formación</a>
+        <a class="nav-main" href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="band hero" id="top" aria-labelledby="top-title">
+      <div class="wrap">
+        <div class="hero-text" id="hero-text">
+          <h1 id="top-title">Samuel David Molina Romero</h1>
+          <p class="lede">Estudiante de Ingeniería de Sistemas, Universidad de Cartagena.</p>
+        </div>
+        <figure class="map" id="map" aria-label="Mapa que une cada proyecto con las tecnologías que usa">
+          <svg role="group" aria-label="Proyectos y tecnologías"></svg>
+          <figcaption></figcaption>
+        </figure>
+      </div>
+      <p class="pending wrap" id="load-error" hidden></p>
+    </section>
+
+    <section class="band band-alt" id="proyectos" aria-labelledby="proyectos-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="proyectos-title">Ocho sistemas, cada uno con un problema real</h2>
+          <p class="lede">Abre cualquiera para ver cómo fluyen los datos, qué decisiones lo sostienen y cómo se ve funcionando.</p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por área"></div>
+        <ul class="projects" id="project-list"></ul>
+      </div>
+    </section>
+
+    <section class="band" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="stack-title">Con qué construyo</h2>
+          <p class="lede">Tecnologías que aparecen en dos o más proyectos, y las prácticas que se repiten en todos.</p>
+        </div>
+        <div class="stack-grid">
+          <ul class="usage" id="usage"></ul>
+          <ul class="practices" id="practices"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="actividad" aria-labelledby="actividad-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="actividad-title">Actividad reciente</h2>
+          <p class="lede" id="activity-stamp"></p>
+        </div>
+        <ul class="activity" id="activity"></ul>
+      </div>
+    </section>
+
+    <section class="band" id="perfil" aria-labelledby="perfil-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="perfil-title">Formación y experiencia</h2>
+        </div>
+        <div class="profile-grid" id="profile"></div>
+      </div>
+    </section>
+
+    <section class="band band-ink contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="wrap">
+        <h2 id="contacto-title">Hablemos</h2>
+        <p class="lede" style="color:#a6c4cf">Estoy buscando trabajo en desarrollo de software. El código de cada proyecto vive en GitHub, en repositorios privados.</p>
+        <div id="contact-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Samuel David Molina Romero</span>
+      <span id="updated"></span>
+    </div>
+  </footer>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

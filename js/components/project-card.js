@@ -1,0 +1,24 @@
+import { html } from "../lib/dom.js";
+import { flow } from "./flow.js";
+
+export function projectCard(project, areaLabel) {
+  const media = project.media.cover
+    ? html`<img src="${project.media.cover}" alt="${project.media.coverAlt}" loading="lazy" width="1200" height="675">`
+    : flow(project, { compact: true });
+  return html`
+    <li class="card" id="card-${project.slug}" data-areas="${project.areas.join(" ")}">
+      <div class="card-media">${media}</div>
+      <div class="card-body">
+        <h3>${project.name}</h3>
+        <p class="card-tagline">${project.tagline}</p>
+        <dl class="figures">
+          ${project.figures.map((f) => html`<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`)}
+        </dl>
+        <ul class="chips" aria-label="Tecnologías">${project.stack.slice(0, 6).map((t) => html`<li class="chip">${t}</li>`)}</ul>
+        <div class="card-foot">
+          <span class="badge">${project.areas.map(areaLabel).join(", ")}</span>
+          <a class="btn" href="#p-${project.slug}">Cómo funciona</a>
+        </div>
+      </div>
+    </li>`;
+}

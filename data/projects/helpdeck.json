@@ -1,0 +1,41 @@
+{
+  "slug": "helpdeck",
+  "name": "Helpdeck",
+  "repo": "TheOnemoxh/helpdeck",
+  "public": false,
+  "areas": ["saas", "seguridad"],
+  "tagline": "Un SaaS de soporte al cliente donde PostgreSQL mismo aísla los datos de cada empresa.",
+  "problem": "En un SaaS con muchos clientes, un solo WHERE olvidado expone los datos de una empresa a otra. Helpdeck mueve ese aislamiento a la base de datos para que el error no sea posible.",
+  "summary": "Las empresas se registran, invitan a su equipo, reciben tickets y miden el tiempo hasta la primera respuesta. Incluye roles, SLAs con alertas, webhooks firmados, facturación con Stripe en modo de prueba y un perfil serverless.",
+  "stack": ["Python", "FastAPI", "PostgreSQL", "Redis", "Celery", "Stripe", "React", "TypeScript", "Playwright", "Docker", "GitHub Actions", "Vercel"],
+  "flow": [
+    {"label": "SPA o API key", "detail": "JWT de 15 minutos o clave por integración"},
+    {"label": "Contexto del tenant", "detail": "set_config dentro de la transacción de la petición"},
+    {"label": "Row-Level Security", "detail": "Políticas en lectura y escritura; sin contexto, cero filas"},
+    {"label": "Outbox", "detail": "Correos y webhooks solo después del commit"},
+    {"label": "Workers", "detail": "Celery o cron serverless: SLAs y reintentos"}
+  ],
+  "figures": [
+    {"value": "93 %", "label": "de cobertura en 87 pruebas contra Postgres y Redis reales"},
+    {"value": "4", "label": "roles con matriz de permisos por endpoint"},
+    {"value": "2", "label": "perfiles de despliegue con el mismo código"}
+  ],
+  "highlights": [
+    {"title": "Aislamiento que falla cerrado", "text": "Cada tabla de tenant tiene Row-Level Security y la app se conecta con un rol sin BYPASSRLS. Las pruebas se conectan como ese rol y demuestran que otro tenant es invisible."},
+    {"title": "Sesiones serias", "text": "Refresh tokens opacos que rotan en cada uso con detección de reuso, GitHub OAuth con PKCE, Argon2id y login en tiempo constante."},
+    {"title": "Webhooks confiables", "text": "Outbox transaccional, firma HMAC-SHA256, seis reintentos con backoff, registro de entregas y protección contra SSRF hacia IPs privadas."},
+    {"title": "Contenedores o serverless", "text": "El mismo código corre con Celery y Redis, o en Vercel con Supabase y solo PostgreSQL, cambiando configuración."}
+  ],
+  "quality": ["Pruebas de extremo a extremo con Playwright", "Tres ADRs y modelo de amenazas", "Logs JSON y métricas Prometheus", "Audit log inmodificable por la app"],
+  "media": {
+    "cover": "assets/projects/helpdeck/cover.webp",
+    "coverAlt": "Panel de la cola de soporte con tickets por estado y SLA",
+    "demo": "assets/projects/helpdeck/demo.gif",
+    "demoAlt": "Inicio de sesión, clasificación de la cola y respuesta a un ticket vencido",
+    "gallery": [
+      {"src": "assets/projects/helpdeck/tickets.webp", "alt": "Lista de tickets"},
+      {"src": "assets/projects/helpdeck/ticket.webp", "alt": "Detalle de un ticket"}
+    ]
+  },
+  "links": [{"label": "Probar la demo en vivo", "url": "https://helpdeck-web.vercel.app"}]
+}
