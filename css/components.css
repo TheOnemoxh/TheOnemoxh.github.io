@@ -9,7 +9,8 @@
 .figures div { display: grid; gap: 2px; }
 .figures dt { order: 2; font-size: 14px; color: var(--muted); line-height: 1.35; }
 .figures dd { order: 1; margin: 0; font-family: var(--font-display); font-size: clamp(28px, 3vw, 38px); line-height: 1; }
-.photo { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 12px; padding: 8px; }
+.photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--panel); box-shadow: 0 0 0 2px var(--accent); flex: none; }
+.hero-seeking { font-weight: 600; }
 .hero-id { display: flex; align-items: center; gap: 18px; }
 @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
 
@@ -128,6 +129,11 @@ dialog.detail::backdrop { background: rgb(6 34 46 / 0.6); }
 .edu { background: var(--panel); border-radius: var(--radius-sm); padding: 18px; border: 1px solid var(--line); }
 .edu strong { font-family: var(--font-display); font-weight: 500; font-size: 20px; display: block; }
 .contact .wrap { display: grid; gap: 20px; }
+.contact .contact-note { color: #a6c4cf; margin-bottom: 16px; }
+.band-ink .btn-primary { background: var(--pink); border-color: var(--pink); color: #fff; }
+.progress { height: 12px; border-radius: 999px; background: var(--band); border: 1px solid var(--line); overflow: hidden; margin-top: 14px; }
+.progress span { display: block; height: 100%; background: var(--accent); }
+.progress-n { font-family: var(--font-display); font-weight: 500; color: var(--fg); }
 .contact a { color: var(--ice); }
 .contact .pending { color: #a6c4cf; border-color: var(--pink); }
 .contact .pending strong { color: var(--pink); }

@@ -33,9 +33,9 @@ python3 -m http.server 8000   # y abrir http://localhost:8000
 
 ## Completar el perfil
 
-En `data/profile.json`, llenar `photo` (ruta a una imagen en assets/), `email`, `linkedin`, `cv` (ruta al PDF),
-`languages` (lista), `experience` (lista de `{role, org, period}`) y `education[0].period`. Cada campo que se llena
-deja de mostrarse como "Pendiente".
+En `data/profile.json`, llenar `photo` (ruta a una imagen en assets/), `email`, `linkedin`, `cv` (ruta al PDF), `courses`,
+`languages` (lista), `experience` (lista de `{role, org, period}`) y `education[0].period`. Un campo vacío (`null` o lista vacía)
+no se muestra en la página.
 
 ## Agregar o quitar un proyecto
 

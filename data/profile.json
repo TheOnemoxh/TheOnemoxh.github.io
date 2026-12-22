@@ -1,27 +1,42 @@
 {
   "name": "Samuel David Molina Romero",
   "shortName": "Samuel Molina",
-  "role": "Estudiante de Ingeniería de Sistemas",
+  "role": "Estudiante de 9.º semestre de Ingeniería de Sistemas",
+  "photo": "assets/profile/foto.webp",
+  "intro": "Diseño y construyo sistemas de backend, datos, seguridad e IA, con pruebas automáticas, integración continua y despliegue. Estos ocho proyectos muestran cómo trabajo: cada uno resuelve un problema real, mide sus resultados y documenta sus decisiones.",
+  "seeking": "Busco un cargo en software: desarrollo backend, bases de datos, despliegue o QA.",
+  "availability": "Disponibilidad de tiempo completo para trabajo remoto.",
+  "email": "samuelda.molina@gmail.com",
+  "github": "https://github.com/TheOnemoxh",
+  "githubUser": "TheOnemoxh",
+  "linkedin": null,
+  "cv": null,
   "education": [
     {
       "degree": "Ingeniería de Sistemas",
       "school": "Universidad de Cartagena, Facultad de Ingeniería",
       "place": "Cartagena de Indias, Colombia",
-      "period": null
+      "period": "9.º semestre, grado esperado en 2027-2",
+      "progress": 74,
+      "progressLabel": "de los créditos del programa ya cursados"
     }
   ],
-  "intro": "Diseño y construyo sistemas de backend, datos, seguridad e IA, con pruebas automáticas, integración continua y despliegue. Estos ocho proyectos muestran cómo trabajo: cada uno resuelve un problema real, mide sus resultados y documenta sus decisiones.",
-  "github": "https://github.com/TheOnemoxh",
-  "githubUser": "TheOnemoxh",
-  "pending": {
-    "photo": "Foto profesional",
-    "email": "Correo de contacto",
-    "linkedin": "Perfil de LinkedIn",
-    "phone": "Teléfono (opcional)",
-    "cv": "Hoja de vida en PDF (formato Harvard)",
-    "experience": "Experiencia laboral o prácticas",
-    "period": "Semestre actual o fecha de grado",
-    "languages": "Idiomas y nivel"
-  },
+  "courses": [
+    "Algoritmos y Programación",
+    "Programación Orientada a Objetos",
+    "Estructura de Datos",
+    "Base de Datos",
+    "Ingeniería de Software I y II",
+    "Sistemas Operativos",
+    "Comunicación de Datos",
+    "Seguridad Informática",
+    "Inteligencia Artificial",
+    "Simulación Digital",
+    "Teoría de Autómatas",
+    "Auditoría de Sistemas",
+    "Gestión de Proyectos",
+    "Comercio Electrónico"
+  ],
+  "languages": ["Español, nativo", "Inglés, intermedio bajo (seis niveles aprobados en la universidad)"],
   "experience": []
 }
