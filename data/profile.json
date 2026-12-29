@@ -4,19 +4,19 @@
   "role": "Estudiante de 9.º semestre de Ingeniería de Sistemas",
   "photo": "assets/profile/foto.webp",
   "intro": "Diseño y construyo sistemas de backend, datos, seguridad e IA, con pruebas automáticas, integración continua y despliegue. Estos ocho proyectos muestran cómo trabajo: cada uno resuelve un problema real, mide sus resultados y documenta sus decisiones.",
-  "seeking": "Busco un cargo en software: desarrollo backend, bases de datos, despliegue o QA.",
+  "seeking": "Busco mi primer empleo o práctica en software, totalmente remoto: backend, datos, despliegue o QA.",
   "availability": "Disponibilidad de tiempo completo para trabajo remoto.",
   "email": "samuelda.molina@gmail.com",
   "github": "https://github.com/TheOnemoxh",
   "githubUser": "TheOnemoxh",
-  "linkedin": null,
-  "cv": null,
+  "linkedin": "https://www.linkedin.com/in/samuel-david-molina-romero-5609752a7/",
+  "cv": "assets/profile/CV_Samuel_Molina_ES.pdf",
   "education": [
     {
       "degree": "Ingeniería de Sistemas",
       "school": "Universidad de Cartagena, Facultad de Ingeniería",
       "place": "Cartagena de Indias, Colombia",
-      "period": "9.º semestre, grado esperado en 2027-2",
+      "period": "9.º semestre, grado esperado en diciembre de 2027",
       "progress": 74,
       "progressLabel": "de los créditos del programa ya cursados"
     }
@@ -37,6 +37,10 @@
     "Gestión de Proyectos",
     "Comercio Electrónico"
   ],
-  "languages": ["Español, nativo", "Inglés, intermedio bajo (seis niveles aprobados en la universidad)"],
-  "experience": []
+  "languages": [
+    "Español, nativo",
+    "Inglés, intermedio"
+  ],
+  "experience": [],
+  "cvEn": "assets/profile/CV_Samuel_Molina_EN.pdf"
 }

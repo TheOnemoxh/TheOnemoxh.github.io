@@ -25,11 +25,10 @@ export function createProjectDialog(dialog, projects) {
             <p>${p.summary}</p>
           </div>
         </div>
-        ${links.length || p.public === false ? html`
-          <div class="hero-actions">
+        <div class="hero-actions">
             ${links.map((l) => html`<a class="btn btn-primary" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`)}
-            ${p.public === false ? html`<span class="badge">El código está en un repositorio privado de GitHub.</span>` : ""}
-          </div>` : ""}
+            ${p.public ? html`<a class="btn" href="https://github.com/${p.repo}" target="_blank" rel="noopener">Ver el código en GitHub</a>` : html`<span class="badge">El código está en un repositorio privado de GitHub.</span>`}
+          </div>
         <section>
           <h4>Cómo fluye</h4>
           ${flow(p)}

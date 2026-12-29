@@ -2,12 +2,12 @@
   "slug": "orders-platform",
   "name": "Orders Platform",
   "repo": "TheOnemoxh/orders-platform",
-  "public": false,
+  "public": true,
   "areas": ["distribuidos"],
   "tagline": "Cinco microservicios que procesan pedidos con una saga y deshacen el trabajo cuando algo falla.",
   "problem": "Cuando un pedido pasa por inventario, pago y envío, un fallo a mitad de camino puede dejar dinero cobrado o stock bloqueado. La plataforma garantiza que eso no pase, ni siquiera si se apaga un servicio a la fuerza.",
   "summary": "Un backend orientado a eventos donde un orquestador coordina inventario, pagos, envíos y notificaciones por RabbitMQ. Si un paso falla, la saga compensa: reembolsa la tarjeta y libera el stock, sin perder ni duplicar mensajes.",
-  "stack": ["Python", "PostgreSQL", "RabbitMQ", "OpenTelemetry", "Prometheus", "Kubernetes", "React", "TypeScript", "Docker", "GitHub Actions"],
+  "stack": ["Python", "FastAPI", "PostgreSQL", "RabbitMQ", "OpenTelemetry", "Prometheus", "Kubernetes", "React", "TypeScript", "Docker", "GitHub Actions"],
   "flow": [
     {"label": "POST /orders", "detail": "Con Idempotency-Key, seguro ante reintentos"},
     {"label": "Outbox", "detail": "Pedido, saga y mensaje en una sola transacción"},
@@ -16,9 +16,9 @@
     {"label": "Trazas", "detail": "Un pedido seguido por los cinco servicios en Jaeger"}
   ],
   "figures": [
+    {"value": "127", "label": "pruebas unitarias, de contrato y de integración, con 94 % de cobertura"},
     {"value": "39", "label": "pedidos por segundo con 3 réplicas y cero errores"},
-    {"value": "94 %", "label": "de cobertura, con mínimo de 90 % exigido en CI"},
-    {"value": "5", "label": "pruebas de caos que matan contenedores a mitad de la saga"}
+    {"value": "5", "label": "pruebas de extremo a extremo y de caos que matan contenedores a mitad de la saga"}
   ],
   "highlights": [
     {"title": "Exactamente una vez, en efecto", "text": "Outbox transaccional con FOR UPDATE SKIP LOCKED para publicar, e inbox en la misma transacción para que un mensaje duplicado no cobre dos veces."},

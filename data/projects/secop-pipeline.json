@@ -1,8 +1,8 @@
 {
   "slug": "secop-pipeline",
   "name": "SECOP Risk Monitor",
-  "repo": "TheOnemoxh/secop-pipeline",
-  "public": false,
+  "repo": "TheOnemoxh/secop-risk-monitor",
+  "public": true,
   "areas": ["datos", "ia"],
   "tagline": "Indicadores de riesgo sobre la contratación pública de Colombia, recalculados cada noche.",
   "problem": "SECOP II publica cerca de un millón de contratos al año, pero nadie puede revisarlos uno por uno. El proyecto convierte esos registros abiertos en señales que un auditor sabría leer, sin acusar a nadie.",
@@ -26,14 +26,18 @@
     {"title": "Hallazgos en los datos reales", "text": "Descubrió que el registro de sanciones no cruza con los contratos por código de proveedor y lo resolvió buscando el contrato sancionado. También aparta registros imposibles, como un contrato de más de 1.000 billones de pesos."},
     {"title": "Privacidad por diseño", "text": "Nunca exporta el nombre de una persona natural, enmascara documentos y una prueba falla si algún número de documento aparece en los archivos publicados."}
   ],
-  "quality": ["Orquestación con Airflow 3 y Cosmos", "dbt con 106 nodos de prueba", "mypy estricto, SQLFluff y ESLint", "pip-audit, npm audit y Trivy", "Refresco nocturno sin servidores"],
+  "quality": ["Orquestación con Airflow 3 y Cosmos", "66 pruebas en Python y 76 en dbt", "mypy estricto, SQLFluff y ESLint", "pip-audit, npm audit y Trivy", "Refresco nocturno sin servidores"],
   "media": {
     "cover": "assets/projects/secop-pipeline/cover.webp",
     "coverAlt": "Panel general del monitor de riesgo con contratos, valor firmado y distribución del puntaje",
     "demo": "assets/projects/secop-pipeline/demo.gif",
     "demoAlt": "Recorrido por el dashboard: panorama, contratos de riesgo y detalle de un contrato",
-    "gallery": [{"src": "assets/projects/secop-pipeline/airflow.webp", "alt": "Grafo de tareas del DAG diario en Airflow"}]
+    "gallery": [
+      {"src": "assets/projects/secop-pipeline/airflow.webp", "alt": "Grafo de tareas del DAG diario en Airflow"}
+    ]
   },
-  "links": [{"label": "Ver el dashboard en vivo", "url": "https://secop-riesgo.vercel.app"}],
+  "links": [
+    {"label": "Ver el dashboard en vivo", "url": "https://secop-riesgo.vercel.app"}
+  ],
   "note": "Los indicadores de riesgo no son acusaciones: señalan contratos inusuales que vale la pena revisar."
 }

@@ -4,7 +4,7 @@ import { html, mount, safeUrl } from "../lib/dom.js";
 export function renderProfile(root, { profile }) {
   mount(root, html`
     <div>
-      <h3>Formación</h3>
+      <h3>Carrera</h3>
       ${profile.education.map((e) => html`
         <div class="edu">
           <strong>${e.degree}</strong>
@@ -43,5 +43,6 @@ export function renderContact(root, { profile }) {
       ${gh ? html`<a class="btn" href="${gh}" target="_blank" rel="noopener">GitHub: ${profile.githubUser}</a>` : ""}
       ${li ? html`<a class="btn" href="${li}" target="_blank" rel="noopener">LinkedIn</a>` : ""}
       ${profile.cv ? html`<a class="btn" href="${profile.cv}" target="_blank" rel="noopener">Hoja de vida en PDF</a>` : ""}
+      ${profile.cvEn ? html`<a class="btn" href="${profile.cvEn}" target="_blank" rel="noopener" hreflang="en" lang="en">Resume in English (PDF)</a>` : ""}
     </div>`);
 }

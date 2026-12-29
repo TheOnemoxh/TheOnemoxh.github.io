@@ -33,6 +33,7 @@
 .figures dd { order: 1; margin: 0; font: 800 clamp(30px, 3.2vw, 42px) / 1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .hero .figures dt { color: var(--on-dark-muted); }
 .hero .figures dd { color: var(--white); }
+.hero .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 920px) { .hero .wrap.hero-layout { grid-template-columns: minmax(0, 1fr); } }
 
 /* Technology map (hero picture) */
@@ -95,14 +96,16 @@
 .card:hover .card-media img { transform: scale(1.045); }
 .card-media .flow { height: 100%; align-content: center; padding: 22px; }
 .card-media .flow li { background: rgb(255 255 255 / 0.06); border-color: rgb(185 240 214 / 0.2); color: var(--on-dark); }
-.card-body { padding: 24px; display: grid; gap: 16px; align-content: start; }
+.card-body { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 .card-body h3 { font-size: 27px; }
 .card-tagline { color: var(--muted); }
 .card .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .card .figures dd { font-size: 26px; color: var(--accent); }
 .card .figures dt { font-size: 13px; }
-.card-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-.card-foot .btn { min-height: 44px; color: var(--accent); }
+.card-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-start; }
+.card-foot .badge { flex: 1 1 100%; }
+.card-link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; font-weight: 600; color: var(--accent); text-underline-offset: 4px; }
+.card-foot .btn { margin-left: auto; min-height: 44px; color: var(--accent); }
 .card-foot .btn::after { content: ""; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.3s var(--ease-out); }
 .card-foot .btn:hover::after { transform: translateX(3px) rotate(45deg); }
 @media (max-width: 480px) { .card .figures { grid-template-columns: minmax(0, 1fr); } }
@@ -199,7 +202,7 @@ dialog.detail.closing { animation: dialog-out 0.25s var(--ease-in-out) forwards;
 .contact::before { content: ""; position: absolute; z-index: -1; width: 60vmax; height: 60vmax; right: -20vmax; top: -30vmax; border-radius: 50%; background: radial-gradient(closest-side, rgb(25 176 127 / 0.3), transparent 70%); animation: drift-a 24s var(--ease-in-out) infinite alternate; }
 .contact .wrap { display: grid; gap: 22px; }
 .contact h2 { font-size: clamp(40px, 6vw, 72px); }
-.contact-note { color: var(--on-dark-muted); }
+.contact-note { margin-bottom: 20px; color: var(--on-dark-muted); }
 .contact-list { display: flex; flex-wrap: wrap; gap: 12px; }
 .contact .btn:not(.btn-primary) { color: var(--on-dark); border-color: rgb(234 250 242 / 0.4); }
 .contact .btn:not(.btn-primary):hover { background: rgb(234 250 242 / 0.08); }

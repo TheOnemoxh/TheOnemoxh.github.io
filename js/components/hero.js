@@ -11,7 +11,7 @@ export function renderHero(root, { profile, projects, meta }) {
     [projects.length, String(projects.length), "sistemas completos, del diseño al despliegue"],
     totals && [roundLines(totals.lines), about(totals.lines), "líneas de Python, Go, TypeScript y SQL"],
     totals && [totals.tests, number(totals.tests), "funciones de prueba automatizada"],
-    [demos, String(demos), "demos públicas para probar hoy"],
+    [demos, String(demos), "proyectos con demo o reporte en línea"],
   ].filter(Boolean);
 
   root.classList.add("intro");

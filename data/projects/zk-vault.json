@@ -17,7 +17,7 @@
   ],
   "figures": [
     {"value": "2", "label": "implementaciones del protocolo, TypeScript y Python, iguales byte a byte"},
-    {"value": "160+", "label": "pruebas entre criptografía, API, CLI y web"},
+    {"value": "240+", "label": "pruebas entre criptografía, API, CLI y web"},
     {"value": "64 MiB", "label": "de memoria por intento de adivinar con Argon2id"}
   ],
   "highlights": [
@@ -32,8 +32,12 @@
     "coverAlt": "Vista de lo que guarda el servidor: solo texto cifrado",
     "demo": "assets/projects/zk-vault/demo.gif",
     "demoAlt": "Inicio de sesión en la bóveda de demostración y cambio a la vista del servidor",
-    "gallery": [{"src": "assets/projects/zk-vault/health.webp", "alt": "Panel de salud de contraseñas"}]
+    "gallery": [
+      {"src": "assets/projects/zk-vault/health.webp", "alt": "Panel de salud de contraseñas"}
+    ]
   },
-  "links": [],
+  "links": [
+    {"label": "Probar la demo en vivo", "url": "https://zk-vault-web.vercel.app"}
+  ],
   "note": "Proyecto de portafolio, no un producto auditado. Sus límites están explicados en el modelo de amenazas."
 }

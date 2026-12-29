@@ -33,7 +33,7 @@ python3 -m http.server 8000   # y abrir http://localhost:8000
 
 ## Completar el perfil
 
-En `data/profile.json`, llenar `photo` (ruta a una imagen en assets/), `email`, `linkedin`, `cv` (ruta al PDF), `courses`,
+En `data/profile.json`, llenar `photo` (ruta a una imagen en assets/), `email`, `linkedin`, `cv` y `cvEn` (rutas a los PDF en español e inglés, sin teléfono), `courses`,
 `languages` (lista), `experience` (lista de `{role, org, period}`) y `education[0].period`. Un campo vacío (`null` o lista vacía)
 no se muestra en la página.
 

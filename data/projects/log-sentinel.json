@@ -2,7 +2,7 @@
   "slug": "log-sentinel",
   "name": "Log Sentinel",
   "repo": "TheOnemoxh/log-sentinel",
-  "public": false,
+  "public": true,
   "areas": ["seguridad", "ia", "distribuidos"],
   "tagline": "Un SIEM liviano que detecta ataques en logs de Linux y nginx mientras llegan.",
   "problem": "Un servidor pequeño también recibe fuerza bruta, escaneos y persistencia, pero un SIEM comercial es demasiado para él. Log Sentinel cabe en una VM gratuita y está construido como un pipeline de detección real.",
@@ -17,8 +17,8 @@
   ],
   "figures": [
     {"value": "6.600", "label": "líneas por segundo en el pipeline completo con un worker"},
-    {"value": "15", "label": "detecciones mapeadas a MITRE ATT&CK"},
-    {"value": "164", "label": "pruebas con 92 % de cobertura"}
+    {"value": "14", "label": "reglas de detección mapeadas a MITRE ATT&CK"},
+    {"value": "191", "label": "pruebas con 93 % de cobertura"}
   ],
   "highlights": [
     {"title": "Reglas que se prueban solas", "text": "Cada regla YAML trae casos positivos y negativos con líneas de log reales; sentinel test-rules corre los 37 casos en CI."},
@@ -37,6 +37,6 @@
       {"src": "assets/projects/log-sentinel/rules.webp", "alt": "Listado de reglas de detección"}
     ]
   },
-  "links": [{"label": "Abrir la demo en vivo", "url": "https://sentinel.157-137-213-33.sslip.io"}],
+  "links": [],
   "note": "El F1 de 0,99 del modelo se midió con tráfico simulado: muestra que el pipeline funciona, no su desempeño en una red real."
 }

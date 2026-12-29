@@ -2,7 +2,7 @@
   "slug": "helpdeck",
   "name": "Helpdeck",
   "repo": "TheOnemoxh/helpdeck",
-  "public": false,
+  "public": true,
   "areas": ["saas", "seguridad"],
   "tagline": "Un SaaS de soporte al cliente donde PostgreSQL mismo aísla los datos de cada empresa.",
   "problem": "En un SaaS con muchos clientes, un solo WHERE olvidado expone los datos de una empresa a otra. Helpdeck mueve ese aislamiento a la base de datos para que el error no sea posible.",
@@ -16,7 +16,7 @@
     {"label": "Workers", "detail": "Celery o cron serverless: SLAs y reintentos"}
   ],
   "figures": [
-    {"value": "93 %", "label": "de cobertura en 87 pruebas contra Postgres y Redis reales"},
+    {"value": "126", "label": "pruebas de backend contra Postgres y Redis reales, con 93 % de cobertura"},
     {"value": "4", "label": "roles con matriz de permisos por endpoint"},
     {"value": "2", "label": "perfiles de despliegue con el mismo código"}
   ],
@@ -37,5 +37,7 @@
       {"src": "assets/projects/helpdeck/ticket.webp", "alt": "Detalle de un ticket"}
     ]
   },
-  "links": [{"label": "Probar la demo en vivo", "url": "https://helpdeck-web.vercel.app"}]
+  "links": [
+    {"label": "Probar la demo en vivo", "url": "https://helpdeck-web.vercel.app"}
+  ]
 }

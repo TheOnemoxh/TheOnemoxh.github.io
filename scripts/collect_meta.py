@@ -81,9 +81,10 @@ def count_code(clone: Path) -> tuple[int, int]:
 
 
 def ci_status(repo: str, branch: str) -> dict[str, str] | None:
-    runs = gh(f"repos/{repo}/actions/runs?branch={branch}&per_page=20")["workflow_runs"]  # type: ignore[index]
+    # Ask for the CI workflow itself: Dependabot runs can push it off the repository's run list.
+    runs = gh(f"repos/{repo}/actions/workflows/ci.yml/runs?branch={branch}&per_page=20")["workflow_runs"]  # type: ignore[index]
     for run in runs:
-        if run["name"] == "CI" and run["status"] == "completed":
+        if run["status"] == "completed":
             return {"conclusion": run["conclusion"], "date": run["updated_at"]}
     return None
 
@@ -105,7 +106,7 @@ def main() -> None:
         clone = args.clones / repo.split("/")[1]
         if args.fetch:
             ensure_clone(repo, clone, branch)
-        commits = gh(f"repos/{repo}/commits?sha={branch}&per_page=5")
+        commits = gh(f"repos/{repo}/commits?sha={branch}&per_page=20")
         lines, tests = count_code(clone) if clone.exists() else (0, 0)
         total_lines += lines
         total_tests += tests
@@ -123,7 +124,7 @@ def main() -> None:
                     "date": c["commit"]["committer"]["date"],
                 }
                 for c in commits  # type: ignore[union-attr]
-                if not c["commit"]["message"].startswith("Merge ")
+                if not c["commit"]["message"].startswith(("Merge ", "build(deps", "Bump "))
             ][:3],
             "ci": ci_status(repo, branch),
             "lines": lines,
